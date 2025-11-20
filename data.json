@@ -1,0 +1,11 @@
+{
+    "beers": [
+        {
+            "day": 1,
+            "name": "Grolsch Premium Pilsner",
+            "abv": 5.0,
+            "image": "grolsch.png",
+            "description": "A classic Dutch pilsner with a crisp and refreshing taste."
+        }
+    ]
+}
