@@ -1,19 +1,33 @@
-<!doctype html>
-
-<head>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Kratvend Calendar</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
 
-<body>
-    <main id="app">
-        <section id="content" class="card">
-            <div id="message" class="message">Loading…</div>
-        </section>
-    </main>
+  <body>
+    <section id="content">
+      <div class="header">
+        <img src="./images/BAC logo.png" alt="BAC Logo" />
+        <h1>Kratvend Calendar Day <span id="day-number"></span></h1>
+        <img src="./images/BAC logo.png" alt="BAC Logo" />
+      </div>
+      <div class="beer-card">
+        <img id="beer-image" class="beer-image" />
+        <div class="beer-text">
+          <h1 id="title" class="title"></h1>
+          <h2 id="abv" class="abv"></h2>
+          <div id="description" class="description"></div>
+          <div id="meta" class="meta"></div>
+
+          <p class="call-to-action">
+            Don't forget to get yours from the fridge!
+          </p>
+        </div>
+      </div>
+    </section>
     <script src="script.js"></script>
-</body>
-
+  </body>
 </html>

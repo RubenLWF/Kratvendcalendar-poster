@@ -1,7 +1,10 @@
 :root {
-    --bg: #f5f7fb;
     --card: #ffffff;
     --muted: #666;
+    --error: #c75151;
+    --radius: 12px;
+    --pad: 24px;
+    --space: 12px;
 }
 
 * {
@@ -10,55 +13,90 @@
 
 html,
 body {
-    height: 100%
+    height: 100%;
 }
 
 body {
     margin: 0;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-    background: linear-gradient(180deg, var(--bg), #fff);
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
+    padding: var(--pad);
+    background-image: url("./images/background.jpg");
+    background-size: cover;
 }
 
-.card {
-    background: var(--card);
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(20, 30, 50, 0.08);
-    max-width: 720px;
+#content {
     width: 100%;
-    padding: 20px;
+}
+
+.header {
     text-align: center;
+    margin-bottom: var(--pad);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.header h1 {
+    flex-grow: 1;
+    font-size: 5rem;
+    margin: 0;
+}
+
+.header img {
+    width: 250px;
+    height: auto;
+    display: block;
+}
+
+.beer-card {
+    background-color: color-mix(in srgb, var(--card) 60%, transparent);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: var(--pad);
+    max-width: 40%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
 }
 
 .beer-image {
-    max-width: 260px;
-    width: 60%;
-    height: auto;
+    height: 500px;
     display: block;
-    margin: 0 auto 12px;
+    margin-right: var(--space);
 }
 
-h1 {
-    margin: 6px 0 8px;
-    font-size: 1.25rem
+.beer-text {
+    width: 100%;
+    margin: var(--space);
+    align-content: center;
 }
 
-.meta {
+.beer-text .title {
+    margin: 6px 0 var(--space);
+    font-size: 2.5rem
+}
+
+.beer-text .abv {
     color: var(--muted);
-    font-size: 0.95rem;
-    margin-bottom: 12px
+    font-size: 1.2rem;
+    margin-bottom: var(--space)
 }
 
-.description {
-    color: #222;
-    line-height: 1.45
+.beer-text .description {
+    font-size: 1.3rem;
 }
 
-.message {
-    color: var(--muted);
-    padding: 24px;
-    font-size: 1.05rem
+.error {
+    background-color: var(--card);
+    width: fit-content;
+    border-radius: var(--radius);
+    color: var(--error);
+    padding: var(--pad);
+    font-size: 1.2rem;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
 }
