@@ -2,10 +2,52 @@
     "beers": [
         {
             "day": 1,
-            "name": "Grolsch Premium Pilsner",
+            "name": "Grolsch Premium Pilsner beugel",
             "abv": 5.0,
-            "image": "grolsch.png",
+            "image": "Beugel.png",
             "description": "A classic Dutch pilsner with a crisp and refreshing taste."
+        },
+        {
+            "day": 2,
+            "name": "De eigenzinnige Elisabeth",
+            "abv": 8.3,
+            "image": "Elisabeth.png",
+            "description": "A beer from the sunlit Maastricht. This beer gets it's unique taste from barley, wheat, oats and rye. A very spicy tripel."
+        },
+		{
+            "day": 3,
+            "name": "Skoll",
+            "abv": 6.0,
+            "image": "Tuborgskoll.jpg",
+            "description": "A Danish vodka infused beer made by Tuborg, this is a beer with a citrucy taste with hints of mint."
+        },
+		{
+            "day": 4,
+            "name": "Oude Geuze",
+            "abv": 6.5,
+            "image": "Oudegeuzeboon.png",
+            "description": "This beer made by Belgian brewery Boon hits you with a surprise. Being a lambic it goes through a interesting process of fermentation. It is a bit more sour than your average beer."
+        },
+		{
+            "day": 5,
+            "name": "Isid'or",
+            "abv": 7.5,
+            "image": "Isidor.png",
+            "description": "This beer from the not so far away Berkel-Enschot is a two time bronze (very fitting for it's color) medal winner. This beer goes from a fruity taste to a nice malty caramel."
+        },
+		{
+            "day": 6,
+            "name": "Librije Kopstoot",
+            "abv": 6.6,
+            "image": "LibrijeKopstoot.png",
+            "description": "This beer specifically brewn for the Librije restaurant is special in some ways. This beer is first triply-fermented and then huacatay infused gin is added. The result, a spicy fruity beer you need to try."
+        },
+		{
+            "day": 7,
+            "name": "Mort Subite Kriek Lambic",
+            "abv": 4.0,
+            "image": "MortSubite.png",
+            "description": "To end off our first week we have a nice kriek from the Mort Subite brewery, this is a fruity cherry beer with a sour twist as it is a lambic."
         }
     ]
 }
