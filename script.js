@@ -40,7 +40,7 @@
     return null;
   }
 
-  fetch("data.json")
+  fetch("data.json", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) {
         throw new Error("Failed to load data.json: " + r.status);
