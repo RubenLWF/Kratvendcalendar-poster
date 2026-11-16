@@ -18,7 +18,7 @@
             "day": 3,
             "name": "Skoll",
             "abv": 6.0,
-            "image": "Tuborgskoll.jpg",
+            "image": "Tuborgskoll.png",
             "description": "A Danish vodka infused beer made by Tuborg, this is a beer with a citrucy taste with hints of mint."
         },
 		{
@@ -48,6 +48,125 @@
             "abv": 4.0,
             "image": "MortSubite.png",
             "description": "To end off our first week we have a nice kriek from the Mort Subite brewery, this is a fruity cherry beer with a sour twist as it is a lambic."
-        }
+        },
+    	{
+            "day": 8,
+            "name": "Dubuisson Cuvee des Trolls",
+            "abv": 7.0,
+            "image": "Trollls.png",
+            "description": "This filtered, top-fermented blonde beer has an alcohol content of 7% and undergoes secondary fermentation in bottles. During the boil, dried sweet orange peels are added, subtly perceptible, bringing a smoothness to the beer."
+        },
+    		{
+            "day": 9,
+            "name": "Guinness Original",
+            "abv": 5.0,
+            "image": "Guinness.png",
+            "description": "This original Guinness is real Irish love. This original is subtly fruity with warming, roasted notes of coffee and dark chocolate."
+        },
+    	{
+            "day": 10,
+            "name": "D'ran Roestig",
+            "abv": 7.5,
+            "image": "Dranroest.png",
+            "description": "Lekker biertje"
+        },
+    	{
+            "day": 11,
+            "name": "Martha Sexy Blond",
+            "abv": 8.0,
+            "image": "Sexyblond.png",
+            "description": "This beer made by brewery Martha has a sweet start, embraced by the alcohol. It is a beer with a full flavor and a refined aroma that leads to a slightly bitter finish."
+        },
+    	{
+            "day": 12,
+            "name": "Belhamel",
+            "abv": 6.5,
+            "image": "Belhamel.png",
+            "description": "This beer made by De Eeuwige Jeugd has one of my favorite dutch swearwords as a name. It is a extremely fruity NEIPA with hints of melon and peach this beer leads into a slightly bitter aftertaste."
+        },
+    	{
+            "day": 13,
+            "name": "Rose de Bruges",
+            "abv": 4.8,
+            "image": "Rosedebruges.png",
+            "description": "A beer by brewery De Halve Maan with some fruity notes of cherry and elderberries. This is a softer white beer with a light pinkish color."
+        },
+    	{
+            "day": 14,
+            "name": "Grolsch Winterbok",
+            "abv": 7.5,
+            "image": "Winterbok.png",
+            "description": "Ending off our second week we have end with a classic Grolsch Winterbok. This seasonal bock beer is a softsweet spiced beer, it has a nice copper color. It has a smell of honey and gingerbread."
+        },
+        {
+            "day": 15,
+            "name": "Kerel Kaishaku",
+            "abv": 15,
+            "image": "Kerelman.png",
+            "description": "Kerel Kaishaku is a beer of 15%. It's name comes from a Japanese suicide ritual. This beer is brewn with the old yeast of Japanese Sake which gives it it's high alcohol percentage. This is a beer that can be nicely enjoyed with food, before going to bed, or with great company."
+        },        
+    	{
+            "day": 16,
+            "name": "D'ran Proem'npot",
+            "abv": 7.5,
+            "image": "Proem.png",
+            "description": "This softly sweet dubbel has a taste of prunes, it is a darker beer with an elegant taste."
+        },
+        {
+            "day": 17,
+            "name": "Blurry Vision",
+            "abv": 6.5,
+            "image": "BRLO.png",
+            "description": "This hazy IPA is a explosion of tropical fruits. The smell of this beer not only gives ananas and some hints of coconut. The can resembles a paper with lines on it when I have had one too many beers. So all I can say is cheers"
+        },
+        {
+            "day": 18,
+            "name": "Cocoa wonderland",
+            "abv": 6.8,
+            "image": "CACAO.png",
+            "description": "This beer made by Thornbridge is a full porter. It has a tasty mocha taste originating from the malt with addition of chocolate during the maturation."
+        },
+        {
+            "day": 19,
+            "name": "Glüh weizen",
+            "abv": 6.5,
+            "image": "Gluhweizen.png",
+            "description": "This beer made by Gebrouwen door vrouwen, is a dark whitebeer with spices for glühwein. This beer brings you into the mood for the après-ski."
+        },                
+        {
+            "day": 20,
+            "name": "Bon Secours Prestige",
+            "abv": 9,
+            "image": "Prestige.png",
+            "description": "This is blonde colorored tripel beer brewn in the Netherlands. Like other tripels this beer is brewn with 3 types of grain. You can smell hints of spices and citrus with a light bitterness."
+        },                
+        {
+            "day": 21,
+            "name": "Dropbock",
+            "abv": 7.5,
+            "image": "Dropbock.png",
+            "description": "This beer was made in colaboration between Frontaal and Oldtimers liquorice. It is a bock beer with a good deep taste of liquorice. This is a solid choice for the adventurous beer drinker and the liquorice lover."
+        },                
+        {
+            "day": 22,
+            "name": "Apreskievit",
+            "abv": 8.6,
+            "image": "Apreskievit.png",
+            "description": "This dark spiced winterbeer is perfect for the cold winter days. Put on your favorite winter cap and put on some Aprés Ski music to have the best experience."
+        },                
+        {
+            "day": 23,
+            "name": "Lowlander White",
+            "abv": 5.0,
+            "image": "Lowlanderwit.png",
+            "description": "A botanically brewed Lowlander White. With Curacao orange, elderflower & chamomile. Refreshing % crisp with a fruity & flowery finish."
+        },                
+        {
+            "day": 24,
+            "name": "Gouden Carolus Christmas",
+            "abv": 10,
+            "image": "Goud.png",
+            "description": "Ending off our lovely time with the kratvend calendar we have the Gouden Carolus Christmas. Of course it being the start of actual christmas this evening I would like to encourage everyone to send a message to your family and friends, wish them a nice christmas and send them a picture of your last beer from the calendar."
+        }          
     ]
 }

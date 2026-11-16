@@ -100,3 +100,61 @@ body {
     transform: translate(-50%, -50%);
     margin: 0;
 }
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    body {
+        padding: var(--space);
+    }
+
+    .header {
+        flex-direction: column;
+        margin-bottom: var(--space);
+    }
+
+    .header h1 {
+        font-size: 2rem;
+        margin: var(--space) 0;
+    }
+
+    .header img {
+        width: 150px;
+        margin: var(--space) 0;
+    }
+
+    .beer-card {
+        flex-direction: column;
+        max-width: 100%;
+        padding: var(--space);
+    }
+
+    .beer-image {
+        height: 150px;
+        width: auto;
+        margin-right: 0;
+        margin-bottom: var(--space);
+    }
+
+    .beer-text {
+        margin: 0;
+    }
+
+    .beer-text .title {
+        font-size: 1.5rem;
+    }
+
+    .beer-text .abv {
+        font-size: 1rem;
+    }
+
+    .beer-text .description {
+        font-size: 1rem;
+    }
+
+    .error {
+        padding: var(--space);
+        font-size: 1rem;
+        width: 90%;
+        max-width: 300px;
+    }
+}
