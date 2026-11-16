@@ -21,7 +21,7 @@
 
     title.textContent = beer.name;
     abv.textContent = `${beer.abv}% ABV`;
-    description.innerHTML = beer.description || "";
+    description.textContent = beer.description || "";
 
     message.hidden = true;
     card.hidden = false;
