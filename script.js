@@ -40,39 +40,56 @@
     return null;
   }
 
-  fetch("data.json", { cache: "no-store" })
-    .then((r) => {
-      if (!r.ok) {
-        throw new Error("Failed to load data.json: " + r.status);
-      }
-      return r.json();
-    })
-    .then((data) => {
-      const now = getOverride() || new Date();
-      const month = now.getMonth(); // December = 11
-      const day = now.getDate();
+  function render() {
+    fetch("data.json", { cache: "no-store" })
+      .then((r) => {
+        if (!r.ok) {
+          throw new Error("Failed to load data.json: " + r.status);
+        }
+        return r.json();
+      })
+      .then((data) => {
+        const now = getOverride() || new Date();
+        const month = now.getMonth(); // December = 11
+        const day = now.getDate();
 
-      if (month !== 11) {
-        showMessage("The Kratvend Calendar opens on December 1st.");
-        return;
-      }
-      if (day > 24) {
-        showMessage("That's all for this year. Merry Christmas!");
-        return;
-      }
+        if (month !== 11) {
+          showMessage("The Kratvend Calendar opens on December 1st.");
+          return;
+        }
+        if (day > 24) {
+          showMessage("That's all for this year. Merry Christmas!");
+          return;
+        }
 
-      const beers = Array.isArray(data.beers) ? data.beers : [];
-      const found = beers.find((b) => Number(b.day) === day);
-      if (found) {
-        renderPoster(found);
-      } else {
-        showMessage("No entry found for December " + day + ".");
-      }
-    })
-    .catch((err) => {
-      console.error(err);
-      showMessage(
-        "Unable to load data. Check that data.json is present and valid."
-      );
-    });
+        const beers = Array.isArray(data.beers) ? data.beers : [];
+        const found = beers.find((b) => Number(b.day) === day);
+        if (found) {
+          renderPoster(found);
+        } else {
+          showMessage("No entry found for December " + day + ".");
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        showMessage(
+          "Unable to load data. Check that data.json is present and valid."
+        );
+      });
+  }
+
+  // The poster stays open on a screen for days: re-render just after midnight.
+  function scheduleNextDay() {
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+    setTimeout(() => {
+      render();
+      scheduleNextDay();
+    }, next - now);
+  }
+
+  render();
+  if (!getOverride()) {
+    scheduleNextDay();
+  }
 })();
