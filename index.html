@@ -8,26 +8,31 @@
   </head>
 
   <body>
-    <section id="content">
-      <div class="header">
-        <img src="./images/BAC logo.png" alt="BAC Logo" />
-        <h1>Kratvend Calendar Day <span id="day-number"></span></h1>
-        <img src="./images/GEWIS logo.png" alt="GEWIS Logo" />
-      </div>
-      <div class="beer-card">
-        <img id="beer-image" class="beer-image" />
-        <div class="beer-text">
-          <h1 id="title" class="title"></h1>
-          <h2 id="abv" class="abv"></h2>
-          <div id="description" class="description"></div>
-          <div id="meta" class="meta"></div>
+    <header class="header">
+      <img class="logo" src="./images/BAC logo.png" alt="BAC logo" />
+      <h1 class="site-title">Kratvend Calendar</h1>
+      <img class="logo" src="./images/GEWIS logo.png" alt="GEWIS logo" />
+    </header>
 
-          <p class="call-to-action">
-            Don't forget to get yours from the fridge!
-          </p>
+    <main class="content">
+      <article id="beer-card" class="beer-card" hidden>
+        <div class="day-badge">
+          <span class="day-label">Day</span>
+          <span id="day-number" class="day-number"></span>
         </div>
-      </div>
-    </section>
+        <div class="beer-image-wrap">
+          <img id="beer-image" class="beer-image" alt="" />
+        </div>
+        <div class="beer-text">
+          <h2 id="title" class="title"></h2>
+          <p id="abv" class="abv"></p>
+          <p id="description" class="description"></p>
+          <p class="call-to-action">Don't forget to get yours from the fridge!</p>
+        </div>
+      </article>
+      <p id="message" class="message" hidden></p>
+    </main>
+
     <script src="script.js"></script>
   </body>
 </html>

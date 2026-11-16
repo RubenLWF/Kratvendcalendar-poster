@@ -1,160 +1,203 @@
 :root {
-    --card: #ffffff;
-    --muted: #666;
-    --error: #c75151;
-    --radius: 12px;
-    --pad: 24px;
-    --space: 12px;
+    --accent: #c8102e;
+    --ink: #1c2327;
+    --muted: #4f5b63;
+    --card: rgb(255 255 255 / 0.72);
+    --radius: 28px;
+    --pad: clamp(12px, 2vw, 40px);
+    --space: clamp(8px, 1vw, 20px);
+    --badge: clamp(72px, 7.5vw, 150px);
+    /* Bottom strip of the screen must stay free of text and information. */
+    --reserved-bottom: 80px;
 }
 
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
 }
 
-html,
-body {
-    height: 100%;
+[hidden] {
+    display: none !important;
 }
 
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
-    padding: var(--pad);
-    background-image: url("./images/background.jpg");
-    background-size: cover;
+    flex-direction: column;
+    gap: var(--pad);
+    padding: var(--pad) var(--pad) calc(var(--pad) + var(--reserved-bottom));
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #dfe7e8 url("./images/background.jpg") center bottom / cover no-repeat;
 }
 
-#content {
-    width: 100%;
-}
+/* Header */
 
 .header {
-    text-align: center;
-    margin-bottom: var(--pad);
     display: flex;
-    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+    gap: var(--space);
 }
 
-.header h1 {
-    flex-grow: 1;
-    font-size: 5rem;
-    margin: 0;
-}
-
-.header img {
-    width: 250px;
+.logo {
+    width: clamp(64px, 8vw, 160px);
     height: auto;
-    display: block;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.25));
+}
+
+.site-title {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.5rem, 0.6rem + 3.4vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: #fff;
+    text-shadow: 0 2px 6px rgb(0 0 0 / 0.45), 0 0 32px rgb(0 0 0 / 0.3);
+}
+
+/* Main area */
+
+.content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.beer-card,
+.message {
+    background: var(--card);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.25);
 }
 
 .beer-card {
-    background-color: color-mix(in srgb, var(--card) 60%, transparent);
-    border-radius: var(--radius);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    padding: var(--pad);
-    max-width: 40%;
-    margin: 0 auto;
+    position: relative;
     display: flex;
-    flex-direction: row;
+    align-items: center;
+    gap: clamp(16px, 3vw, 64px);
+    width: min(100%, 1400px);
+    padding: clamp(20px, 2.8vw, 56px);
+}
+
+.day-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-30%, -30%);
+    width: var(--badge);
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    line-height: 1;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+}
+
+.day-label {
+    font-size: clamp(0.65rem, 0.45rem + 0.5vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.day-number {
+    font-size: clamp(1.75rem, 0.9rem + 2.9vw, 4.25rem);
+    font-weight: 800;
+}
+
+.beer-image-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(160px, 22vw, 380px);
+    height: min(52vh, 600px);
 }
 
 .beer-image {
-    height: 500px;
-    display: block;
-    margin-right: var(--space);
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.35));
 }
 
 .beer-text {
-    width: 100%;
-    margin: var(--space);
-    align-content: center;
+    flex: 1;
+    min-width: 0;
 }
 
-.beer-text .title {
-    margin: 6px 0 var(--space);
-    font-size: 2.5rem
+.title {
+    margin: 0 0 var(--space);
+    font-size: clamp(1.75rem, 0.9rem + 2.6vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
 }
 
-.beer-text .abv {
+.abv {
+    display: inline-block;
+    margin: 0 0 var(--space);
+    padding: 0.25em 0.8em;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: clamp(1rem, 0.75rem + 0.8vw, 1.75rem);
+    font-weight: 700;
+}
+
+.description {
+    max-width: 48ch;
+    margin: 0 0 1em;
     color: var(--muted);
-    font-size: 1.2rem;
-    margin-bottom: var(--space)
+    font-size: clamp(1.05rem, 0.8rem + 0.85vw, 1.85rem);
+    line-height: 1.4;
 }
 
-.beer-text .description {
-    font-size: 1.3rem;
-}
-
-.error {
-    background-color: var(--card);
-    width: fit-content;
-    border-radius: var(--radius);
-    color: var(--error);
-    padding: var(--pad);
-    font-size: 1.2rem;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+.call-to-action {
     margin: 0;
+    color: var(--accent);
+    font-size: clamp(1rem, 0.8rem + 0.6vw, 1.6rem);
+    font-weight: 700;
 }
 
-/* Mobile styles */
+.message {
+    margin: 0;
+    max-width: 900px;
+    padding: clamp(20px, 2.8vw, 56px);
+    text-align: center;
+    font-size: clamp(1.2rem, 0.8rem + 1.4vw, 2.75rem);
+    font-weight: 700;
+}
+
+/* Mobile */
+
 @media (max-width: 768px) {
-    body {
-        padding: var(--space);
-    }
-
-    .header {
-        flex-direction: column;
-        margin-bottom: var(--space);
-    }
-
-    .header h1 {
-        font-size: 2rem;
-        margin: var(--space) 0;
-    }
-
-    .header img {
-        width: 150px;
-        margin: var(--space) 0;
-    }
-
     .beer-card {
         flex-direction: column;
-        max-width: 100%;
-        padding: var(--space);
+        align-items: stretch;
     }
 
-    .beer-image {
-        height: 150px;
-        width: auto;
-        margin-right: 0;
-        margin-bottom: var(--space);
+    .beer-image-wrap {
+        width: 100%;
+        height: 280px;
     }
 
-    .beer-text {
-        margin: 0;
-    }
-
-    .beer-text .title {
-        font-size: 1.5rem;
-    }
-
-    .beer-text .abv {
-        font-size: 1rem;
-    }
-
-    .beer-text .description {
-        font-size: 1rem;
-    }
-
-    .error {
-        padding: var(--space);
-        font-size: 1rem;
-        width: 90%;
-        max-width: 300px;
+    .day-badge {
+        top: 12px;
+        left: 12px;
+        transform: none;
     }
 }
