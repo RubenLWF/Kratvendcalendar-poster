@@ -27,14 +27,38 @@
     card.hidden = false;
   }
 
+  // All date logic runs on Amsterdam wall-clock time, regardless of the device's timezone.
+  const amsterdamFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Amsterdam",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+    hourCycle: "h23",
+  });
+
+  function amsterdamNow() {
+    const now = new Date();
+    const parts = {};
+    for (const { type, value } of amsterdamFormat.formatToParts(now)) {
+      parts[type] = Number(value);
+    }
+    return {
+      month: parts.month - 1, // December = 11
+      day: parts.day,
+      msSinceMidnight:
+        ((parts.hour * 60 + parts.minute) * 60 + parts.second) * 1000 + now.getMilliseconds(),
+    };
+  }
+
   // override with ?day=N
   function getOverride() {
     const params = new URLSearchParams(location.search);
     if (params.has("day")) {
       const day = parseInt(params.get("day"), 10);
       if (!isNaN(day) && day >= 1 && day <= 31) {
-        const now = new Date();
-        return new Date(now.getFullYear(), 11, day);
+        return { month: 11, day };
       }
     }
     return null;
@@ -49,9 +73,7 @@
         return r.json();
       })
       .then((data) => {
-        const now = getOverride() || new Date();
-        const month = now.getMonth(); // December = 11
-        const day = now.getDate();
+        const { month, day } = getOverride() || amsterdamNow();
 
         if (month !== 11) {
           showMessage("The Kratvend Calendar opens on December 1st.");
@@ -78,14 +100,14 @@
       });
   }
 
-  // The poster stays open on a screen for days: re-render just after midnight.
+  // The poster stays open on a screen for days: re-render just after Amsterdam midnight.
+  // Assumes a 24h day, so it can be off by an hour on DST switch days (March/October only).
   function scheduleNextDay() {
-    const now = new Date();
-    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+    const delay = 24 * 60 * 60 * 1000 - amsterdamNow().msSinceMidnight + 5000;
     setTimeout(() => {
       render();
       scheduleNextDay();
-    }, next - now);
+    }, delay);
   }
 
   render();
