@@ -30,6 +30,8 @@ body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--ink);
     background: #dfe7e8 url("./images/background.jpg") center bottom / cover no-repeat;
+    /* Horizontal swipes change the day (script.js); keep the browser from claiming them. */
+    touch-action: pan-y pinch-zoom;
 }
 
 /* Header */

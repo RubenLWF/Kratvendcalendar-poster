@@ -64,6 +64,46 @@
     return null;
   }
 
+  let beers = [];
+  let today = null; // { month, day } of the last successful load
+  let shownDay = null;
+
+  // Furthest day reachable by navigation: today, or the closing message (day 25) after Christmas Eve.
+  function lastDay() {
+    return Math.min(today.day, 25);
+  }
+
+  function show() {
+    if (today.month !== 11) {
+      showMessage("The Kratvend Calendar opens on December 1st.");
+      return;
+    }
+    if (shownDay > 24) {
+      showMessage("That's all for this year. Merry Christmas!");
+      return;
+    }
+
+    const found = beers.find((b) => Number(b.day) === shownDay);
+    if (found) {
+      renderPoster(found);
+    } else {
+      showMessage("No entry found for December " + shownDay + ".");
+    }
+  }
+
+  // Move the shown day by delta, staying within December 1st..today.
+  function step(delta) {
+    if (!today || today.month !== 11) {
+      return;
+    }
+    const next = shownDay + delta;
+    if (next < 1 || next > lastDay()) {
+      return;
+    }
+    shownDay = next;
+    show();
+  }
+
   function render() {
     fetch("data.json", { cache: "no-store" })
       .then((r) => {
@@ -73,24 +113,10 @@
         return r.json();
       })
       .then((data) => {
-        const { month, day } = getOverride() || amsterdamNow();
-
-        if (month !== 11) {
-          showMessage("The Kratvend Calendar opens on December 1st.");
-          return;
-        }
-        if (day > 24) {
-          showMessage("That's all for this year. Merry Christmas!");
-          return;
-        }
-
-        const beers = Array.isArray(data.beers) ? data.beers : [];
-        const found = beers.find((b) => Number(b.day) === day);
-        if (found) {
-          renderPoster(found);
-        } else {
-          showMessage("No entry found for December " + day + ".");
-        }
+        beers = Array.isArray(data.beers) ? data.beers : [];
+        today = getOverride() || amsterdamNow();
+        shownDay = lastDay();
+        show();
       })
       .catch((err) => {
         console.error(err);
@@ -99,6 +125,47 @@
         );
       });
   }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
+      return;
+    }
+    if (e.key === "ArrowLeft") {
+      step(-1);
+    } else if (e.key === "ArrowRight") {
+      step(1);
+    }
+  });
+
+  // Swipe right = previous day, swipe left = next day. Decided during touchmove, so the swipe
+  // still counts when the browser later cancels the touch instead of sending touchend.
+  let touchStart = null;
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStart =
+        e.touches.length === 1
+          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+          : null;
+    },
+    { passive: true }
+  );
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!touchStart || e.touches.length !== 1) {
+        touchStart = null;
+        return;
+      }
+      const dx = e.touches[0].clientX - touchStart.x;
+      const dy = e.touches[0].clientY - touchStart.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+        touchStart = null; // one step per swipe
+        step(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
 
   // The poster stays open on a screen for days: re-render just after Amsterdam midnight.
   // Assumes a 24h day, so it can be off by an hour on DST switch days (March/October only).
